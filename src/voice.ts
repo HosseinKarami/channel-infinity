@@ -37,6 +37,7 @@ export class Voice {
   on = false;
   voice: SpeechSynthesisVoice | null = null;
   speaking: Spoken | null = null;
+  utterance: SpeechSynthesisUtterance | null = null;
 
   constructor() {
     if (this.supported) {
@@ -79,6 +80,8 @@ export class Voice {
     };
     this.speaking = caption;
     if (caption.voiced) {
+      // Chrome can stall unless the queue is cleared before each line, and Safari on iPhone
+      // drops a line queued in the same moment as a cancel. So clear it, then speak a beat later.
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(line.text);
       if (this.voice) u.voice = this.voice;
@@ -98,7 +101,12 @@ export class Voice {
         caption.done = true;
         onEvent?.('end');
       };
-      speechSynthesis.speak(u);
+      // Holding the utterance keeps some browsers from dropping its events before it ends.
+      this.utterance = u;
+      const speak = () => {
+        if (this.speaking === caption && this.on) speechSynthesis.speak(u);
+      };
+      setTimeout(speak, 150);
     }
     return caption;
   }

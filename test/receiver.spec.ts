@@ -222,3 +222,62 @@ test('a slow switch keeps live snow until the new picture is ready', async ({ pa
   await expect(page.locator('#channel-osd')).toBeHidden();
   await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true');
 });
+
+test.describe('on an iPhone', () => {
+  test.use({
+    userAgent:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+    viewport: { width: 393, height: 852 },
+    hasTouch: true,
+    isMobile: true,
+  });
+
+  test('the first tap plays through the silent switch, and the host speaks', async ({ page }) => {
+    await page.addInitScript(() => {
+      const record = window as unknown as { spoken: string[]; media: number };
+      record.spoken = [];
+      record.media = 0;
+      Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } });
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+        record.media += 1;
+        return play.call(this);
+      };
+      // A speech engine that drops a line queued in the same moment as a cancel, as Safari on iPhone does.
+      let cancelledAt = -1;
+      const engine = {
+        speaking: false,
+        pending: false,
+        getVoices: () => [],
+        addEventListener: () => {},
+        cancel() {
+          engine.speaking = false;
+          cancelledAt = performance.now();
+        },
+        speak(u: SpeechSynthesisUtterance) {
+          if (performance.now() - cancelledAt < 20) return;
+          record.spoken.push(u.text);
+          if (!u.text.trim()) return;
+          engine.speaking = true;
+          setTimeout(() => u.onstart?.(new Event('start') as SpeechSynthesisEvent), 0);
+        },
+      };
+      Object.defineProperty(window, 'speechSynthesis', { value: engine });
+    });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Watch with sound' }).tap();
+    await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true');
+    const state = () =>
+      page.evaluate(() => {
+        const record = window as unknown as { spoken: string[]; media: number };
+        const session = (navigator as Navigator & { audioSession: { type: string } }).audioSession;
+        return { session: session.type, media: record.media, spoken: record.spoken };
+      });
+    const tapped = await state();
+    expect(tapped.session).toBe('playback');
+    expect(tapped.media).toBeGreaterThan(0);
+    expect(tapped.spoken[0]).toBe(' ');
+    // Lines come every few seconds, and each one clears the queue first, which this engine punishes if the line follows at once.
+    await expect.poll(async () => (await state()).spoken.filter((text) => text.trim()).length, { timeout: 20000 }).toBeGreaterThan(1);
+  });
+});

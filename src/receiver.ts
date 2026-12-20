@@ -4,7 +4,7 @@ import { hostLines } from './script.ts';
 import type { Line } from './script.ts';
 import { Catalog, fresh, watchable } from './catalog.ts';
 import type { Item } from './shop.ts';
-import { Sound } from './sound.ts';
+import { Sound, playThroughSilentSwitch } from './sound.ts';
 import { Voice } from './voice.ts';
 import { track, trackChannel } from './analytics.ts';
 import { channelHash } from './channels.ts';
@@ -155,6 +155,7 @@ export class Receiver {
   }
 
   activateAudio(): void {
+    playThroughSilentSwitch();
     if (this.sound.ctx?.state !== 'running') this.sound.unlock()?.catch(() => this.syncAudio());
     if (!this.voiceReady) {
       this.voice.unlock();

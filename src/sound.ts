@@ -23,6 +23,41 @@ const chordOf = (bar: number) => CHORDS[((bar % 4) + 4) % 4];
 const MUSIC_LEVEL = 0.2;
 const DUCKED_LEVEL = 0.075;
 
+let playback = false;
+
+/**
+ * Must run inside a tap. On iPhones and iPads, Safari mutes web audio and speech while the
+ * ring/silent switch is on silent. Asking for "playback" audio, and starting a media element,
+ * moves the page to the media volume, so the music and the host play as a video would.
+ */
+export function playThroughSilentSwitch(): void {
+  const iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  if (!iPhone || playback) return;
+  playback = true;
+  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+  if (session) session.type = 'playback';
+  // 50 ms of silence: 8-bit mono WAV at 8 kHz.
+  const samples = 400;
+  const wav = new DataView(new ArrayBuffer(44 + samples));
+  const text = (at: number, s: string) => [...s].forEach((c, i) => wav.setUint8(at + i, c.charCodeAt(0)));
+  text(0, 'RIFF');
+  wav.setUint32(4, 36 + samples, true);
+  text(8, 'WAVEfmt ');
+  wav.setUint32(16, 16, true);
+  wav.setUint16(20, 1, true);
+  wav.setUint16(22, 1, true);
+  wav.setUint32(24, 8000, true);
+  wav.setUint32(28, 8000, true);
+  wav.setUint16(32, 1, true);
+  wav.setUint16(34, 8, true);
+  text(36, 'data');
+  wav.setUint32(40, samples, true);
+  for (let i = 0; i < samples; i += 1) wav.setUint8(44 + i, 128);
+  const audio = new Audio(URL.createObjectURL(new Blob([wav.buffer], { type: 'audio/wav' })));
+  audio.setAttribute('playsinline', '');
+  audio.play().catch(() => (playback = false));
+}
+
 /** The audio graph, made on the first unlock. */
 interface Graph {
   ctx: AudioContext;
