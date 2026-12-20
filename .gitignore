@@ -1,0 +1,8 @@
+# Catalog data may be kept for 24 hours at most, so the product lists the tools write stay local.
+tools/.*.json
+node_modules/
+.DS_Store
+
+dist/
+playwright-report/
+test-results/

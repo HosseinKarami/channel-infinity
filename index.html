@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#afc4bc">
+  <meta name="description" content="Tune in to six live shopping channels of famous products. See them in 3D and shop directly from the store. An unofficial demo.">
+  <title>Channel ∞ — Live Shopping TV</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="canonical" href="https://hosseinkarami.github.io/channel-infinity/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Channel ∞">
+  <meta property="og:title" content="Channel ∞ — The shopping channel that never ends">
+  <meta property="og:description" content="Six channels of real products on a 3D turntable. Watch in sync, request a product and shop directly from the store.">
+  <meta property="og:url" content="https://hosseinkarami.github.io/channel-infinity/">
+  <meta property="og:image" content="https://hosseinkarami.github.io/channel-infinity/og.jpg?v=3">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Nike SB Dunk sneaker turns on a purple stage inside a cream Channel Infinity TV tuned to Kicks & Shades, with a glowing channel display and an orange Shop product key.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Channel ∞ — The shopping channel that never ends">
+  <meta name="twitter:description" content="Six live shopping channels of famous products, in 3D, straight from the stores.">
+  <meta name="twitter:image" content="https://hosseinkarami.github.io/channel-infinity/og.jpg?v=3">
+  <meta name="twitter:image:alt" content="A Nike SB Dunk sneaker turns on a purple stage inside a cream Channel Infinity TV tuned to Kicks & Shades, with a glowing channel display and an orange Shop product key.">
+
+  <link rel="stylesheet" href="./src/tv/fonts.css">
+  <link rel="stylesheet" href="./src/tv/cabinet.css">
+  <link rel="stylesheet" href="./src/tv/picture.css">
+  <link rel="stylesheet" href="./src/tv/guide.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+    <!-- The original CRT pass, applied to the whole broadcast including the DOM graphics. -->
+    <filter id="crt-switch" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feOffset id="roll-down" in="SourceGraphic" result="bottom"/>
+      <feOffset id="roll-wrap" in="SourceGraphic" result="top"/>
+      <feMerge result="roll"><feMergeNode in="bottom"/><feMergeNode in="top"/></feMerge>
+      <feImage id="scan-rows" x="0" width="1" height="8" preserveAspectRatio="none" result="rows" image-rendering="pixelated"/>
+      <feDisplacementMap id="tear" in="roll" in2="rows" xChannelSelector="R" yChannelSelector="G" result="signal"/>
+      <feColorMatrix in="signal" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+      <feOffset id="red-shift" result="red"/>
+      <feColorMatrix in="signal" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+      <feColorMatrix in="signal" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+      <feOffset id="blue-shift" result="blue"/>
+      <feBlend in="red" in2="green" mode="screen"/>
+      <feBlend in2="blue" mode="screen"/>
+    </filter>
+    <symbol id="power-icon" viewBox="0 0 24 24"><path d="M12 2v9M6 5.8a9 9 0 1 0 12 0"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="shop-icon" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="link-icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="mute-icon" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4ZM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="sound-icon" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5V4ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="expand-icon" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+    <symbol id="collapse-icon" viewBox="0 0 24 24"><path d="M3 9h6V4m6 0v5h6m0 6h-6v5m-6 0v-5H3"/></symbol>
+    <symbol id="share-icon" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></symbol>
+    <symbol id="keys-icon" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
+    <symbol id="guide-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20M2 15h20M9 4v16"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="infinity" viewBox="0 0 64 32"><path d="M32 16C23 4 21 4 15 4a12 12 0 0 0 0 24c12 0 21-24 34-24a12 12 0 0 1 0 24c-6 0-8 0-17-12" stroke-width="7.4"/></symbol>
+  </svg>
+
+  <main class="room">
+    <h1 class="sr-only">Channel Infinity live shopping TV</h1>
+    <div class="television">
+      <div class="cabinet">
+        <div class="bezel">
+          <div class="rim">
+            <section class="screen" aria-label="Live broadcast" id="screen">
+              <div class="picture" id="picture">
+                <div class="sky"></div>
+                <div class="grid-floor"></div>
+                <svg class="stars" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div id="stage">
+                  <canvas id="model" aria-hidden="true"></canvas>
+                  <div id="photograph" hidden><img alt=""></div>
+                </div>
+                <div class="signal">
+                  <div class="station">
+                    <span class="speed"></span><span id="station-title"></span>
+                    <svg aria-hidden="true"><use href="#infinity"/></svg>
+                  </div>
+                  <div class="live-flag">LIVE</div>
+                </div>
+                <div class="offer" hidden>
+                  <button id="enable" hidden><svg><use href="#sound-icon"/></svg>Watch with sound</button>
+                  <div class="price" hidden>
+                    <svg viewBox="0 0 240 240" aria-hidden="true">
+                      <defs><radialGradient id="sun"><stop stop-color="#fffe99"/><stop offset=".65" stop-color="#ffe94a"/><stop offset="1" stop-color="#ffbf10"/></radialGradient></defs>
+                      <polygon fill="#180b55" stroke="#180b55" stroke-width="9" transform="translate(0 6)"/>
+                      <polygon fill="url(#sun)" stroke="#ff2867" stroke-width="6"/>
+                    </svg>
+                    <div><del></del><strong id="amount"></strong></div>
+                  </div>
+                  <a id="code" target="_blank" rel="noopener" aria-label="Open the store in a new tab" hidden></a>
+                  <div class="lower-third">
+                    <span id="product-label"></span>
+                    <a id="product" target="_blank" rel="noopener"><strong id="product-name"></strong></a>
+                    <div class="facts"><strong id="seller"></strong><span id="rating"></span><span id="stock"></span></div>
+                  </div>
+                  <div class="crawl">
+                    <b id="next-label">Up next <i>»</i></b>
+                    <div class="runway"><span id="ticker"></span></div>
+                    <time id="time"></time>
+                  </div>
+                  <div id="captions" hidden></div>
+                </div>
+                <canvas id="channel-osd" width="1920" height="1080" aria-hidden="true" hidden></canvas>
+                <div class="slate" role="status" hidden>
+                  <div class="color-bars" aria-hidden="true"></div>
+                  <strong id="status"></strong>
+                  <button class="mini" id="retry" hidden>Retry</button>
+                </div>
+              </div>
+              <canvas class="noise" aria-hidden="true" hidden></canvas>
+              <button id="standby" hidden><svg><use href="#power-icon"/></svg> Turn on</button>
+              <button id="exit" aria-label="Exit fullscreen" title="Exit fullscreen (F)"><svg><use href="#collapse-icon"/></svg></button>
+            </section>
+          </div>
+        </div>
+        <aside class="console" aria-label="TV controls">
+          <header class="brand-row">
+            <div class="brand" aria-hidden="true"><i></i>Channel<svg><use href="#infinity"/></svg></div>
+            <button id="power" title="Power (P)" aria-label="Power" aria-pressed="true"><svg><use href="#power-icon"/></svg></button>
+          </header>
+          <div class="display">
+            <div class="digits"><small>CH</small><span id="number"></span></div>
+            <div class="lcd"><span id="channel-name"></span><div class="levels" aria-hidden="true"></div></div>
+          </div>
+          <div class="controls">
+            <button class="key dark" id="down" aria-label="Channel down" title="Previous channel (↓)">CH −</button>
+            <button class="key dark" id="up" aria-label="Channel up" title="Next channel (↑)">CH +</button>
+            <button class="key dark" id="sound" title="Mute (M)" aria-label="Sound" aria-pressed="true"><svg><use href="#sound-icon"/></svg></button>
+            <button class="key dark" id="cc" title="Closed captions (C)" aria-label="Captions" aria-pressed="false"><span>CC</span></button>
+          </div>
+          <div class="channels">
+            <h2 class="engraved">Channels</h2>
+            <div id="presets"></div>
+          </div>
+          <form role="search" id="request">
+            <label for="query" class="engraved">Request a product</label>
+            <div class="field">
+              <svg aria-hidden="true"><use href="#search-icon"/></svg>
+              <input id="query" type="search" maxlength="60" placeholder="Try “lava lamp”" autocomplete="off" enterkeyhint="search" required>
+              <button type="submit" aria-label="Search and tune in" title="Search and tune in"><svg><use href="#arrow-icon"/></svg></button>
+            </div>
+          </form>
+          <a class="key shop" target="_blank" rel="noopener" id="shop" aria-disabled="true">
+            <svg><use href="#shop-icon"/></svg><span>Shop product</span><svg><use href="#link-icon"/></svg>
+          </a>
+          <div class="speaker" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </div>
+    <nav aria-label="Broadcast tools">
+      <button id="guide"><svg><use href="#guide-icon"/></svg>TV guide</button>
+      <button id="share"><svg><use href="#share-icon"/></svg>Share</button>
+      <button id="fullscreen"><svg><use href="#expand-icon"/></svg>Fullscreen</button>
+      <button id="keys"><svg><use href="#keys-icon"/></svg>Shortcuts</button>
+    </nav>
+  </main>
+  <div role="status" class="sr-only" id="announcement"></div>
+  <div class="toast" role="status" hidden></div>
+  <dialog aria-labelledby="dialog-title">
+    <header><h2 id="dialog-title"></h2><button id="close" title="Close (Esc)" aria-label="Close"><svg><use href="#close-icon"/></svg></button></header>
+    <section id="guide-content" hidden>
+      <div class="tabs"><button id="now" aria-pressed="true">On air</button><button id="history" aria-pressed="false">Recently seen</button></div>
+      <div id="list"></div>
+    </section>
+    <section id="shortcuts" hidden>
+      <dl>
+        <dt>Change channel</dt><dd><kbd>↑</kbd> <kbd>↓</kbd></dd>
+        <dt>Enter channel number</dt><dd><kbd>0</kbd> – <kbd>9</kbd></dd>
+        <dt>Request a product</dt><dd><kbd>/</kbd></dd>
+        <dt>Sound</dt><dd><kbd>M</kbd></dd>
+        <dt>Closed captions</dt><dd><kbd>C</kbd></dd>
+        <dt>TV guide</dt><dd><kbd>G</kbd></dd>
+        <dt>Fullscreen</dt><dd><kbd>F</kbd></dd>
+        <dt>Power</dt><dd><kbd>P</kbd></dd>
+        <dt>Close</dt><dd><kbd>Esc</kbd></dd>
+      </dl>
+    </section>
+    <section id="share-content" hidden>
+      <label for="address">Copy the link to watch this channel in sync.</label>
+      <input id="address" readonly>
+    </section>
+    <p class="fine">Unofficial demo, unaffiliated with Shopify. US prices and availability come from Shop’s catalog. Purchases happen on the store’s own site.</p>
+  </dialog>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

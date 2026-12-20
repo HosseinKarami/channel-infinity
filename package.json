@@ -1,0 +1,36 @@
+{
+  "name": "channel-infinity",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A synchronized home-shopping TV with six live channels, famous products on a 3D turntable and direct links to the stores.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "start": "npm run dev",
+    "typecheck": "tsc",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test test/*.test.ts",
+    "test:browser": "playwright test",
+    "preview:image": "node tools/capture-preview.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
+    "three": "^0.187.0",
+    "uqr": "^0.1.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

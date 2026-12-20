@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Channel ∞ preview</title>
+<link rel="stylesheet" href="../src/tv/fonts.css">
+<link rel="stylesheet" href="../src/tv/cabinet.css">
+<style>
+  html,body { width:1200px; height:630px; overflow:hidden; }
+  body { display:flex; align-items:center; background:radial-gradient(ellipse at 41% 20%,#f3f1dd 0,#c1d6cb 55%,#8aa79d 100%); }
+  .art { display:flex; align-items:center; width:1200px; height:630px; position:relative; }
+  .copy { margin-left:46px; z-index:1; }
+  .badge { display:flex; align-items:center; font:400 31px/1 'VT323',monospace; color:#26443d; gap:12px; }
+  .badge b { display:flex; align-items:center; gap:7px; color:white; background:#ee233e; padding:8px 11px; font:870 18px/1 var(--display); letter-spacing:.08em; border-radius:5px; }
+  .badge b::before { content:""; width:10px; height:10px; background:white; border-radius:50%; }
+  h1 { display:flex; align-items:center; transform:skewX(-10deg); width:max-content; margin:32px 0 0; font:900 74px/.95 var(--display); font-stretch:80%; letter-spacing:-.065em; }
+  h1 svg { width:.98em; height:.72em; margin-left:.09em; overflow:visible; }
+  .racing { transform:skewX(-18deg); margin:12px 0 25px 2px; height:9px; width:308px; background:linear-gradient(90deg,#ec4622 30%,#ff9326 30% 56%,#ffcd1b 56% 79%,#149689 79%); }
+  p { font:740 36px/1.04 var(--display); letter-spacing:-.04em; font-stretch:85%; }
+  iframe { position:absolute; left:381px; top:52px; width:1440px; height:940px; border:none; pointer-events:none; transform-origin:top left; transform:scale(.554); }
+</style>
+</head>
+<body>
+<div class="art">
+  <div class="copy">
+    <div class="badge"><b>LIVE</b> ON AIR 24/7</div>
+    <h1>Channel<svg viewBox="0 0 64 32"><path d="M32 16C23 4 21 4 15 4a12 12 0 0 0 0 24c12 0 21-24 34-24a12 12 0 0 1 0 24c-6 0-8 0-17-12" stroke-width="7.4"/></svg></h1>
+    <div class="racing"></div>
+    <p>The shopping channel<br>that never ends.</p>
+  </div>
+  <iframe title="Channel Infinity on air" id="tv" scrolling="no" allow="autoplay 'none'"></iframe>
+</div>
+<script type="module" src="./og.ts"></script>
+</body>
+</html>

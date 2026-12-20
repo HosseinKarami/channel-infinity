@@ -1,0 +1,39 @@
+dialog, .toast {
+  border: 1px solid #676658; color: #292922; background: #efece2;
+  border-radius: 19px; padding: clamp(16px, 3vw, 26px);
+  box-shadow: inset 0 2px #ffffffcf, 0 3px #aaa99e, 0 14px 45px #090f0b55;
+  width: min(94vw,520px); max-height: 90dvh;
+}
+dialog::backdrop { background:#07191ab0; backdrop-filter:blur(6px); }
+body:has(dialog[open]) { overflow: hidden; }
+dialog header, .tabs { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:15px; }
+dialog header h2 { font: 870 27px/1 var(--display); letter-spacing:-.05em; }
+dialog header button { border-radius:50%; background:#dcd9ce; padding:7px; }
+.tabs button { font-size:14px; font-weight:750; flex:1; border-radius:8px; padding:10px; background:#dddace; }
+.tabs button[aria-pressed=true] { color:white; background:#343631; }
+#list { display:grid; gap: 7px; font-size: 14px; }
+.listing {
+  border:1px solid #cbc7ba; display:grid; grid-template-columns: 54px 1fr auto; align-items:center;
+  gap:12px; padding:8px 12px 8px 8px; text-align:left; background:#fffdf8; border-radius:10px;
+}
+.listing.selected { border-color:#f26522; box-shadow:0 0 0 1px #f26522; }
+.listing:hover, .tabs button[aria-pressed=false]:hover, #close:hover { background:#ffe3c4; }
+.listing div { display:grid; min-width:0; gap:1px; }
+.listing div > * { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+.listing div:first-child { width:54px; height:54px; background:#fff; }
+.listing img { width:100%; height:54px; object-fit:contain; }
+.listing div b { text-transform:uppercase; color:#87501d; font-size:11px; letter-spacing:.06em; }
+.listing small { color:#636458; }
+.listing strong { font-size:15px; font-weight:780; }
+.fine { font-size:12px; line-height:1.45; margin-top:20px; color:#595a51; }
+dl { display:grid; grid-template-columns:1fr auto; align-items:center; row-gap:13px; font-size:14px; font-weight:650; }
+dd { margin:0; text-align:right; }
+kbd { font: 750 13px var(--display); display:inline-block; min-width:26px; text-align:center; border-radius:4px; padding:4px; background:#fffcf4; box-shadow:0 2px #a7a69a,0 0 0 1px #bab8aa; }
+#address { width:100%; margin-top:12px; padding:12px; border:1px solid #aaa99c; border-radius:5px; }
+.toast { position:fixed; bottom:24px; left:50%; width:max-content; max-width:90vw; font-size:15px; padding:10px 24px; transform:translateX(-50%); background:#222721; color:white; border-radius:40px; box-shadow:0 5px 12px #0005; }
+@media (max-width:480px) {
+  .listing { gap:8px; padding-right:7px; grid-template-columns:42px 1fr auto; }
+  .listing div:first-child, .listing img { width:42px; height:42px; }
+  .listing div b { letter-spacing:.01em; font-size:10px; }
+  .listing strong, .listing > b { font-size:13px; }
+}
