@@ -66,7 +66,6 @@ export class Receiver {
   segment: Segment | null = null;
   stage: Stage | null = null;
   stageReady: Promise<Stage | null>;
-  voiceReady = false;
   drawn = 0;
 
   constructor(now: () => number) {
@@ -157,10 +156,7 @@ export class Receiver {
   activateAudio(): void {
     playThroughSilentSwitch();
     if (this.sound.ctx?.state !== 'running') this.sound.unlock()?.catch(() => this.syncAudio());
-    if (!this.voiceReady) {
-      this.voice.unlock();
-      this.voiceReady = true;
-    }
+    if (!this.voice.started) this.voice.unlock();
   }
 
   syncAudio(): void {

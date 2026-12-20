@@ -232,7 +232,7 @@ test.describe('on an iPhone', () => {
     isMobile: true,
   });
 
-  test('the first tap plays through the silent switch, and the host speaks', async ({ page }) => {
+  test('a tap after a scroll plays through the silent switch, and the host speaks', async ({ page }) => {
     await page.addInitScript(() => {
       const record = window as unknown as { spoken: string[]; media: number };
       record.spoken = [];
@@ -243,8 +243,22 @@ test.describe('on an iPhone', () => {
         record.media += 1;
         return play.call(this);
       };
-      // A speech engine that drops a line queued in the same moment as a cancel, as Safari on iPhone does.
+      // A speech engine with Safari on iPhone's rules: nothing speaks until one speak() runs inside
+      // a real tap, and a line queued in the same moment as a cancel is dropped.
+      let allowed = false;
       let cancelledAt = -1;
+      // Safari only counts speech started while it is handling a real tap, not seconds later as Chrome does.
+      let inTap = false;
+      for (const type of ['touchend', 'click']) {
+        window.addEventListener(
+          type,
+          (event) => {
+            inTap = event.isTrusted;
+            setTimeout(() => (inTap = false));
+          },
+          { capture: true },
+        );
+      }
       const engine = {
         speaking: false,
         pending: false,
@@ -255,7 +269,8 @@ test.describe('on an iPhone', () => {
           cancelledAt = performance.now();
         },
         speak(u: SpeechSynthesisUtterance) {
-          if (performance.now() - cancelledAt < 20) return;
+          allowed ||= inTap;
+          if (!allowed || performance.now() - cancelledAt < 20) return;
           record.spoken.push(u.text);
           if (!u.text.trim()) return;
           engine.speaking = true;
@@ -265,7 +280,11 @@ test.describe('on an iPhone', () => {
       Object.defineProperty(window, 'speechSynthesis', { value: engine });
     });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Watch with sound' }).tap();
+    await expect(page.locator('.offer')).toBeVisible();
+    // A touch that scrolled the page: it fires touchend, but Safari doesn't count it as a tap.
+    await page.evaluate(() => document.body.dispatchEvent(new Event('touchend', { bubbles: true })));
+    // Then a real tap on a channel key.
+    await page.locator('[data-ch="22"]').tap();
     await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true');
     const state = () =>
       page.evaluate(() => {

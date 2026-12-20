@@ -109,6 +109,8 @@ addEventListener('hashchange', fromURL);
 document.addEventListener('visibilitychange', () => tv.visibility());
 fromURL();
 if (params.has('off')) power();
+// ?debug shows what the sound is doing, for checking a phone without a cable to a Mac.
+if (params.has('debug')) import('./debug.ts').then((debug) => debug.showAudio());
 if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
   syncClock({ url: location.pathname }).then((result) => (offset = result.offset));
 }

@@ -38,6 +38,8 @@ export class Voice {
   voice: SpeechSynthesisVoice | null = null;
   speaking: Spoken | null = null;
   utterance: SpeechSynthesisUtterance | null = null;
+  /** Whether any line has started. Until one has, each tap asks for permission to speak again. */
+  started = false;
 
   constructor() {
     if (this.supported) {
@@ -56,7 +58,10 @@ export class Voice {
     return this.voice;
   }
 
-  /** Must run inside a click: browsers only allow speech that a person started. */
+  /**
+   * Must run inside a tap: browsers only allow speech that a person started. Safari on iPhone
+   * doesn't count a touch that scrolled, so this runs on every tap until a line has started.
+   */
   unlock(): void {
     if (!this.supported) return;
     const u = new SpeechSynthesisUtterance(' ');
@@ -89,6 +94,7 @@ export class Voice {
       u.rate = 1.04;
       u.pitch = 0.94;
       u.onstart = () => {
+        this.started = true;
         caption.started = performance.now();
         onEvent?.('start');
       };
