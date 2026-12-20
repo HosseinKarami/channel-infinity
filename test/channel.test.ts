@@ -158,3 +158,25 @@ test("without a 3D model the host says it's a photo, never a model", () => {
   const model = { ...ITEM, glbUrl: 'https://cdn.example/model.glb', description: '' };
   assert.ok(/3D model/.test(said(hostLines(model, null, { seed: 3, channelName: 'X' }), 'words')));
 });
+
+test('the host never gets a joke voice: an iPhone picks Daniel, Chrome picks its Google voice', async () => {
+  const { Voice } = await import('../src/voice.ts');
+  const voices = (list: string) =>
+    list.split(', ').map((entry) => {
+      const [name, lang] = entry.split(/ (?=\S+$)/);
+      return { name, lang } as SpeechSynthesisVoice;
+    });
+  const choose = (list: string) => {
+    Object.assign(globalThis, { speechSynthesis: { getVoices: () => voices(list), addEventListener: () => {} } });
+    return new Voice().voice?.name;
+  };
+  // The English voices Safari lists on an iPhone running iOS 27.
+  const iPhone =
+    'Samantha en-US, Albert en-US, Bad News en-US, Bahh en-US, Bells en-US, Boing en-US, Bubbles en-US, Cellos en-US, ' +
+    'Wobble en-US, Fred en-US, Good News en-US, Jester en-US, Junior en-US, Kathy en-US, Organ en-US, Superstar en-US, ' +
+    'Ralph en-US, Trinoids en-US, Whisper en-US, Zarvox en-US, Daniel en-GB, Karen en-AU, Moira en-IE, Rishi en-IN, Tessa en-ZA';
+  assert.equal(choose(iPhone), 'Daniel');
+  assert.equal(choose('Samantha en-US, Fred en-US, Google US English en-US'), 'Google US English');
+  assert.equal(choose('Fred en-US, Zarvox en-US, Karen en-AU'), 'Karen');
+  delete (globalThis as { speechSynthesis?: unknown }).speechSynthesis;
+});

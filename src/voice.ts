@@ -10,9 +10,12 @@ const PREFERRED = [
   /^Google US English$/i,
   /\b(Evan|Nathan|Aaron|Tom|Reed)\b.*(Enhanced|Premium)/i,
   /\b(Ava|Zoe|Allison|Samantha)\b.*(Enhanced|Premium)/i,
-  /^(Daniel|Alex|Fred|Tom|Aaron)$/i,
+  /^(Daniel|Alex|Tom|Aaron)$/i,
   /^Samantha$/i,
 ];
+// Apple's joke voices, which every iPhone and Mac lists: never the host.
+const NOVELTY =
+  /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Fred|Good News|Hysterical|Jester|Junior|Kathy|Organ|Pipe Organ|Princess|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox)$/i;
 
 /** A line being read, and how far the caption has got. */
 interface Spoken {
@@ -49,7 +52,7 @@ export class Voice {
   }
 
   pick(): SpeechSynthesisVoice | null {
-    const voices = speechSynthesis.getVoices().filter((v) => /^en(-|_|$)/i.test(v.lang));
+    const voices = speechSynthesis.getVoices().filter((v) => /^en(-|_|$)/i.test(v.lang) && !NOVELTY.test(v.name));
     for (const re of PREFERRED) {
       const found = voices.find((v) => re.test(v.name));
       if (found) return (this.voice = found);

@@ -18,8 +18,9 @@ export function showAudio(): void {
   if (typeof speechSynthesis === 'undefined') return log('this browser has no speech synthesis');
 
   const english = () => speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
-  log('voices: ' + speechSynthesis.getVoices().length + ', English: ' + english().length);
-  speechSynthesis.addEventListener?.('voiceschanged', () => log('voices loaded: ' + english().length + ' English'));
+  const list = () => english().map((v) => v.name + ' ' + v.lang).join(', ');
+  log('English voices: ' + list());
+  speechSynthesis.addEventListener?.('voiceschanged', () => log('voices loaded: ' + list()));
 
   const speak = speechSynthesis.speak.bind(speechSynthesis);
   speechSynthesis.speak = (u: SpeechSynthesisUtterance) => {
