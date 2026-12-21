@@ -2,6 +2,8 @@
 
 A retro shopping TV, written in TypeScript and built with Vite. Six themed channels air famous products from real stores on a shared 45-second schedule. [Watch Channel ∞](https://hosseinkarami.github.io/channel-infinity/) or open the [local broadcast](http://127.0.0.1:5173/) while the server is running.
 
+![Channel ∞ on air: a Nike SB Dunk turns on the Kicks & Shades turntable, the set flips through static to a La Marzocco espresso machine and a DJI action camera, then a request for "lava lamp" tunes in a lava lamp.](docs/demo.gif)
+
 ## Start
 
 Use Node 24 and npm. From this folder run
@@ -37,6 +39,7 @@ Select a product name, scan the code in the last part of the segment, or use **S
 - `src/receiver.ts` changes channels, synchronizes audio and captions, and prepares the next product. Results from a channel you have left cannot replace the active product.
 - `src/tv/` contains the cabinet, guide and broadcast graphics. `src/studio/stage.ts` loads Three.js only when WebGL 2 is available. The store’s photo is the fallback if a model cannot load.
 - `src/schedule.ts`, `lineup.ts`, `clock.ts`, `script.ts`, `voice.ts`, `sound.ts` and `shop.ts` hold the scheduling, broadcast and catalog logic. `catalog.ts` batches lookups, shares outstanding requests and expires product data after ten minutes.
+- `docs/demo.gif` is the clip above. Its price badge reads 24/7, and it shows no ratings or stock, because an image can't keep live figures current.
 - `tools/candidates.ts` and `tools/contact-sheet.html` support lineup curation. Delete the temporary catalog JSON after use and within 24 hours. Keep only the selected IDs in the lineup.
 
 ## Checks and builds
