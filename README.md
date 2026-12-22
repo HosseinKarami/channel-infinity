@@ -31,7 +31,7 @@ The TV starts on channel 11, Kicks & Shades, with sound enabled. If the browser 
 
 Select a product name, scan the code in the last part of the segment, or use **Shop product** to open the store. **TV guide** shows the current and following items. **Recently seen** keeps up to 12 products in memory until their catalog information expires. Closing the page clears that list.
 
-**Share** copies the channel link. On a local server the link only works on the same machine. Channel fragments such as `#22` and `#find=lava%20lamp&at=…` are compatible with the original project. Search links share the start time and query. Store inventory and search ranking may change.
+**Share** copies the channel link. On a local server the link only works on the same machine. A link ending in `#22` opens that channel, and one ending in `#find=lava%20lamp&at=…` opens a search with the same query and start time. Store inventory and search ranking may change.
 
 ## Structure
 
@@ -60,4 +60,4 @@ Every push to `main` runs `.github/workflows/deploy.yml`: it type-checks, runs t
 
 With the local development server running, use `npm run preview:image` to capture the 1200 × 630 social card in Chrome into `public/og.jpg`. It renders the actual TV and uses a 24/7 badge in place of a live price. The current image is `npm run preview:image -- 'ch=11&index=0&at=1500'`: the first item on channel 11, 1.5 seconds in. The item must have a 3D model. Update both image descriptions in `index.html` if the subject changes.
 
-Unofficial demo, unaffiliated with Shopify. Prices and availability are for the US market. The original analytics integration remains restricted to the original published hostname and does not load on localhost.
+Unofficial demo, unaffiliated with Shopify. Prices and availability are for the US market. Google Analytics counts visits on the published site only and does not load on localhost.
